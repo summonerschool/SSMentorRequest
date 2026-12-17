@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { mentorFormQuestions, regions } from "../util/datalist";
 import axios from "axios";
-import { Button, Select, Stack, Textarea, TextInput } from "@mantine/core";
+import { Button, Select, Stack, Textarea } from "@mantine/core";
 import { isNotEmpty, useForm } from "@mantine/form";
-import { RiotIdChecker } from "./RequestForm";
 import { RiotIdCheckerField } from "./FormComponents";
 
 const MentorApplicationForm = ({ setSent }) => {

@@ -1,6 +1,4 @@
-import { Button, Flex } from "@mantine/core";
-import { useRouter } from "next/router";
-import MdxLayout from "../../components/mdx-layout";
+import { Button } from "@mantine/core";
 import MentorGuide from "../../components/md/Mentorguide.mdx";
 import Link from "next/link";
 import Layout from "../../components/layout";
@@ -34,12 +32,11 @@ export default function MentorGuidePage() {
     p: CustomP,
   };
 
-
   return (
     <Layout>
       <MentorGuide components={overrideComponents} />
       <Link href="/mentors/requests">
-        <Button>Let's Go!</Button>
+        <Button>Let&apos;s Go!</Button>
       </Link>
     </Layout>
   );

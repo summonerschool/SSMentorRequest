@@ -10,8 +10,6 @@ import {
 import dbConnect from "../mongodb";
 import { sendDMToUser } from "./discordMethods";
 import { getUserById, getUsersById, tryRegisterMentor } from "./userMethods";
-import mongoose from "mongoose";
-mongoose.set("strictQuery", false);
 dbConnect();
 
 export async function checkAppStatus(id) {
@@ -57,7 +55,7 @@ export async function getAllApps(processed) {
         ...app,
         voted: await getUsersById(app.yay.concat(app.nay.concat(app.meh))),
       };
-    })
+    }),
   );
 
   return newApps;

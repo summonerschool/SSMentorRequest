@@ -1,7 +1,6 @@
 import axios from "axios";
 import mongoose from "mongoose";
 import dbConnect from "../mongodb";
-mongoose.set("strictQuery", false);
 dbConnect();
 
 const discordAPI = `https://discord.com/api/v9/`;
@@ -16,14 +15,14 @@ export const getLatestDiscordProfile = async (id) => {
 
 export const sendDMToUser = async (
   id,
-  message = `If you see this message, please notify <@153289671483457536>`
+  message = `If you see this message, please notify <@153289671483457536>`,
 ) => {
   const { data } = await axios.post(
     `${discordAPI}users/@me/channels`,
     { recipient_id: id },
     {
       headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}` },
-    }
+    },
   );
 
   axios
@@ -32,7 +31,7 @@ export const sendDMToUser = async (
       { content: message },
       {
         headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}` },
-      }
+      },
     )
     .then(() => console.log(id, "---Success!"));
 };
@@ -44,7 +43,7 @@ export const getDMHistory = async (discordId) => {
       { recipient_id: discordId },
       {
         headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}` },
-      }
+      },
     )
     .catch(({ response }) => console.log(discordId, response.status));
 
@@ -52,7 +51,7 @@ export const getDMHistory = async (discordId) => {
     `${discordAPI}channels/${data.id}/messages`,
     {
       headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}` },
-    }
+    },
   );
 
   console.log(response.data);

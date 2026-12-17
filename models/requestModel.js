@@ -1,21 +1,6 @@
 import mongoose from "mongoose";
 import { regions, roles, statuses } from "../util/datalist";
 
-const CommentSchema = mongoose.Schema(
-  {
-    commenter: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
-    content: {
-      type: String,
-      required: true,
-    },
-  },
-  { timestamps: true }
-);
-
 const requestSchema = mongoose.Schema(
   {
     discordId: {
@@ -89,11 +74,24 @@ const requestSchema = mongoose.Schema(
       type: Boolean,
       default: false,
     },
-    comments: [CommentSchema],
+    comments: [
+      {
+        commenter: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User",
+          required: true,
+        },
+        content: {
+          type: String,
+          required: true,
+        },
+      },
+      { timestamps: true },
+    ],
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 export default mongoose?.models?.Request ||

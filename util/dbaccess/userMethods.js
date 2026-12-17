@@ -13,7 +13,6 @@ import { getLatestDiscordProfile, sendDMToUser } from "./discordMethods";
 import mongoose from "mongoose";
 import dbConnect from "../mongodb";
 import { mentorActivityReminderText } from "../datalist";
-mongoose.set("strictQuery", false);
 dbConnect();
 
 export const getAllUsers = async () => {
@@ -26,16 +25,16 @@ export const getAllUsers = async () => {
     users.map(async (user) => ({
       ...(await getLatestRequestInteractions(user)),
       ...user,
-    }))
+    })),
   );
 
   return data.sort(
     (a, b) =>
-      b.isTrial + 
+      b.isTrial +
       b.isMentor * 2 +
       b.isAdmin * 4 +
       b.isReviewer * 6 -
-      (a.isTrial + a.isMentor * 2 + a.isAdmin * 4 + a.isReviewer * 6)
+      (a.isTrial + a.isMentor * 2 + a.isAdmin * 4 + a.isReviewer * 6),
   );
 };
 
@@ -104,7 +103,7 @@ export const getLatestRequestInteractions = async (mentor) => {
 };
 
 export async function tryRegisterMentor(app) {
-  const {discordId, discordName} = app
+  const { discordId, discordName } = app;
   const registeredUser = await getUserById(app.discordId);
   if (registeredUser) {
     return registeredUser;

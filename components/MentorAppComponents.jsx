@@ -27,7 +27,7 @@ import { OPGGlink } from "./SummonerComponents";
 
 export const AppList = ({ allApps, reviewerId }) => {
   const [applications, setApplications] = useState(
-    filterApps(allApps, "pending")
+    filterApps(allApps, "pending"),
   );
   const onTabChange = (value) => {
     setApplications(filterApps(allApps, value));
@@ -73,7 +73,7 @@ const filterApps = (apps, type) => {
 
 const AppRow = ({ app, reviewerId }) => {
   const [open, setOpen] = useState(
-    app.appStatus == "processed" ? false : !hasVoted(app, reviewerId)
+    app.appStatus == "processed" ? false : !hasVoted(app, reviewerId),
   );
 
   return (
@@ -211,7 +211,7 @@ const AppDetails = ({ item, reviewerId }) => {
 };
 
 const ConfirmationModal = ({ item }) => {
-  const { discordId, discordName, region, appStatus } = item;
+  const { discordId, discordName, appStatus } = item;
   const [open, setOpen] = useState(false);
   const [denyOpen, setDenyOpen] = useState(false);
   const [denyReason, setDenyReason] = useState("");

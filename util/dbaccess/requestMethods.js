@@ -5,7 +5,6 @@ import { getCleanedDiscordUser, getMonthsAgo } from "../helper";
 import dayjs from "dayjs";
 import { ObjectId } from "mongodb";
 import { getRiotAccount } from "./riotMethods";
-mongoose.set("strictQuery", false);
 dbConnect();
 
 const getRequests = async (fields) => {
@@ -58,7 +57,6 @@ export const getRequestDetails = async (id) => {
       model: "User",
       select: "discordName discordId",
     });
-
   return detail;
 };
 
@@ -158,7 +156,8 @@ export async function changeRequest({ body, user }) {
       request.archived = !request.archived;
       break;
     case "comment":
-      request.comments.push({ commenter: commenterId, content });
+      request.comments.push({ commenter: user._id, content: body.content });
+      console.log(request);
       break;
     case "update_riot_id":
       const { gameName, tagLine } = await getRiotAccount(body.puuid);
@@ -171,5 +170,6 @@ export async function changeRequest({ body, user }) {
     action,
     date: new Date(),
   });
+
   await request.save();
 }
